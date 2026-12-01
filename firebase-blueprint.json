@@ -1,0 +1,353 @@
+{
+  "entities": {
+    "UserProfileDoc": {
+      "title": "UserProfileDoc",
+      "description": "사용자 회원 정보, 건강·요가 맞춤 프로필 및 앱 설정 (본인만 읽기/쓰기 가능)",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "loginId": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 40,
+          "pattern": "^[a-zA-Z0-9_]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "experienceLevel": {
+          "type": "string",
+          "enum": ["경험 없음", "초보자", "중급자", "상급자", "코치"]
+        },
+        "medicalConditions": {
+          "type": "array"
+        },
+        "medicalNote": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "painAreas": {
+          "type": "array"
+        },
+        "focusAreas": {
+          "type": "array"
+        },
+        "goals": {
+          "type": "array"
+        },
+        "flexibilityLevel": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "weeklyFrequency": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "preferredIntensity": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "availableEquipment": {
+          "type": "array"
+        },
+        "ageGroup": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "precautions": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "healthConsentAgreed": {
+          "type": "boolean"
+        },
+        "healthConsentAt": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "preferredMinutes": {
+          "type": "number"
+        },
+        "weeklyTargetDays": {
+          "type": "number"
+        },
+        "voiceGuideEnabled": {
+          "type": "boolean"
+        },
+        "reminderEnabled": {
+          "type": "boolean"
+        },
+        "reminderTime": {
+          "type": "string",
+          "maxLength": 16
+        },
+        "fontSizePreference": {
+          "type": "string",
+          "enum": ["normal", "large", "xlarge"]
+        },
+        "cameraEnabled": {
+          "type": "boolean"
+        },
+        "saveVideoEnabled": {
+          "type": "boolean"
+        },
+        "dataSource": {
+          "type": "string",
+          "enum": ["demo", "session"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "loginId",
+        "name",
+        "email",
+        "experienceLevel",
+        "medicalConditions",
+        "painAreas",
+        "focusAreas",
+        "goals",
+        "flexibilityLevel",
+        "weeklyFrequency",
+        "preferredIntensity",
+        "availableEquipment",
+        "ageGroup",
+        "healthConsentAgreed",
+        "preferredMinutes",
+        "weeklyTargetDays",
+        "voiceGuideEnabled",
+        "reminderEnabled",
+        "reminderTime",
+        "dataSource",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UsernameReservation": {
+      "title": "UsernameReservation",
+      "description": "아이디 중복 확인용 예약 문서 (개인정보 비포함)",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerUid", "createdAt"]
+    },
+    "DailyLogDoc": {
+      "title": "DailyLogDoc",
+      "description": "Asia/Seoul 날짜 기준 일일 컨디션, 출석 및 운동 완료 여부",
+      "type": "object",
+      "properties": {
+        "docId": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "kstDate": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "maxLength": 10
+        },
+        "attended": {
+          "type": "boolean"
+        },
+        "attendedAt": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "workoutCompleted": {
+          "type": "boolean"
+        },
+        "workoutTitle": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "workoutMinutes": {
+          "type": "number"
+        },
+        "condition": {
+          "type": "object"
+        },
+        "dataSource": {
+          "type": "string",
+          "enum": ["demo", "session"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "docId",
+        "userId",
+        "kstDate",
+        "attended",
+        "attendedAt",
+        "workoutCompleted",
+        "condition",
+        "dataSource",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PracticeRecordDoc": {
+      "title": "PracticeRecordDoc",
+      "description": "완료한 요가 수련 세션 기록 및 동작별 AI 자세 피드백 요약 (영상 파일 제외)",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sessionId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "dateLabel": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "isoDate": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "maxLength": 10
+        },
+        "completedTimeLabel": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "routineTitle": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "poseName": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "durationMinutes": {
+          "type": "number"
+        },
+        "actualDurationSec": {
+          "type": "number"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["루틴", "자세 분석"]
+        },
+        "summaryNote": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "goodPointsSummary": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "improvementSummary": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "poseCount": {
+          "type": "number"
+        },
+        "score": {
+          "type": "number"
+        },
+        "recordedItems": {
+          "type": "array"
+        },
+        "feedbackReport": {
+          "type": "object"
+        },
+        "dataSource": {
+          "type": "string",
+          "enum": ["demo", "session"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "dateLabel",
+        "isoDate",
+        "routineTitle",
+        "poseName",
+        "durationMinutes",
+        "type",
+        "summaryNote",
+        "dataSource",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfileDoc" },
+      "description": "Firebase Auth UID 기준 사용자 프로필 및 설정 문서"
+    },
+    "/usernames/{loginId}": {
+      "schema": { "$ref": "#/entities/UsernameReservation" },
+      "description": "소문자 로그인 아이디 중복 확인 전용 예약 컬렉션 (PII 미포함)"
+    },
+    "/users/{userId}/dailyLogs/{kstDate}": {
+      "schema": { "$ref": "#/entities/DailyLogDoc" },
+      "description": "사용자별 일일 컨디션 및 출석 로그"
+    },
+    "/users/{userId}/practiceRecords/{recordId}": {
+      "schema": { "$ref": "#/entities/PracticeRecordDoc" },
+      "description": "사용자별 완료 요가 수련 기록 및 AI 자세 분석 요약"
+    }
+  }
+}

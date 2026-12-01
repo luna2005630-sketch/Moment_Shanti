@@ -1,0 +1,6 @@
+{
+  "name": "모먼트샨티 (Moment Shanti)",
+  "description": "나를 위한 순간, 평온을 만나다. AI 기반 개인 맞춤형 홈요가 웹앱 데모",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
