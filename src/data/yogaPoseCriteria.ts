@@ -1,4 +1,4 @@
-import { VERIFIED_YOGA_POSES } from './yogaPoseDb';
+import { VERIFIED_YOGA_POSES } from './yogaPoseDb.ts';
 
 export type PoseAlignmentCategory =
   | 'standing_balance'
