@@ -832,9 +832,7 @@ export async function handlePoseAnalyze(
       delayBeforeMs: number;
       timeoutMs: number;
     }> = [
-      { model: 'gemini-4-hydrogen', useLowThinking: true, delayBeforeMs: 0, timeoutMs: 20000 },
-      { model: 'gemini-3.1-flash-lite', useLowThinking: false, delayBeforeMs: 300, timeoutMs: 22000 },
-      { model: 'gemini-2.5-flash', useLowThinking: false, delayBeforeMs: 400, timeoutMs: 24000 },
+     { model: 'gemini-3.5-flash-lite', useLowThinking: false, delayBeforeMs: 0, timeoutMs: 60000 },
     ];
 
     let rawText = '';
