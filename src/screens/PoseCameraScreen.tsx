@@ -321,12 +321,12 @@ export function PoseCameraScreen({
           const { FilesetResolver, PoseLandmarker } = await import(
             '@mediapipe/tasks-vision'
           );
-          const vision = await FilesetResolver.forVisionTasks('/mediapipe/wasm');
+          const vision = await FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.2.3/wasm');
           let detector: PoseLandmarker;
           try {
             detector = await PoseLandmarker.createFromOptions(vision, {
               baseOptions: {
-                modelAssetPath: '/mediapipe/pose_landmarker_lite.task',
+                modelAssetPath: 'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task',
                 delegate: 'GPU',
               },
               runningMode: 'VIDEO',
@@ -338,7 +338,7 @@ export function PoseCameraScreen({
           } catch {
             detector = await PoseLandmarker.createFromOptions(vision, {
               baseOptions: {
-                modelAssetPath: '/mediapipe/pose_landmarker_lite.task',
+                modelAssetPath: 'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task',
                 delegate: 'CPU',
               },
               runningMode: 'VIDEO',
