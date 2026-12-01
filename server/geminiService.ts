@@ -384,9 +384,7 @@ export async function handleRoutineRecommend(
         delayBeforeMs: number;
         timeoutMs: number;
       }> = [
-        { model: 'gemini-4-hydrogen', useLowThinking: true, delayBeforeMs: 0, timeoutMs: 15000 },
-        { model: 'gemini-3.1-flash-lite', useLowThinking: false, delayBeforeMs: 250, timeoutMs: 18000 },
-        { model: 'gemini-2.5-flash', useLowThinking: false, delayBeforeMs: 400, timeoutMs: 22000 },
+        { model: 'gemini-3.5-flash-lite', useLowThinking: false, delayBeforeMs: 0, timeoutMs: 30000 },
       ];
 
     let rawText = '';
